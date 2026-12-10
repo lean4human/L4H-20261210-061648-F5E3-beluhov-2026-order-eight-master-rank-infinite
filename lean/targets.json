@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061648-F5E3-beluhov-2026-order-eight-master-rank-infinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S=(S_i)_{i\\in\\mathbb{Z}}$ be the order-eight master Somos sequence over $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_7)$. Its seed is $S_i=x_i$ for $0\\le i<8$, and for every $i\\in\\mathbb{Z}$ it satisfies\n$$\nS_i S_{i+8}=\\alpha_1 S_{i+1}S_{i+7}+\\alpha_2 S_{i+2}S_{i+6}\n+\\alpha_3 S_{i+3}S_{i+5}+\\alpha_4 S_{i+4}^2.\n$$\n\nDoes the matrix $(S_iS_j)_{i,j\\in\\mathbb{Z}}$ have infinite diamond rank? Equivalently, for every positive integer $k$, do there exist a parity $\\varepsilon\\in\\{0,1\\}$ and two lists $u_0,\\ldots,u_{k-1}$ and $v_0,\\ldots,v_{k-1}$ of integers, each with pairwise distinct terms, such that\n$$\n\\det\\bigl(S_{u_a+v_b+\\varepsilon}S_{v_b-u_a}\\bigr)_{0\\le a,b<k}\\ne 0.\n$$",
+          "title": "Beluhov’s question on the diamond rank of the order-eight master Somos sequence",
+          "value": "The question tests whether the finite diamond-rank property proved at order six persists for the master sequence at the next even order, where all four recurrence coefficients vary independently."
+        },
+        "zh": {
+          "statement": "设 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_7)$，令 $S=(S_i)_{i\\in\\mathbb{Z}}$ 为 $K$ 上的八阶 Somos 主序列。初始值满足 $S_i=x_i$（$0\\le i<8$），且对每个 $i\\in\\mathbb{Z}$ 有\n$$\nS_i S_{i+8}=\\alpha_1 S_{i+1}S_{i+7}+\\alpha_2 S_{i+2}S_{i+6}\n+\\alpha_3 S_{i+3}S_{i+5}+\\alpha_4 S_{i+4}^2.\n$$\n\n矩阵 $(S_iS_j)_{i,j\\in\\mathbb{Z}}$ 的菱形秩是否无穷？等价地，对每个正整数 $k$，能否选取一个奇偶参数 $\\varepsilon\\in\\{0,1\\}$ 和两组整数 $u_0,\\ldots,u_{k-1}$ 与 $v_0,\\ldots,v_{k-1}$，使得每组内的整数两两不同，并且\n$$\n\\det\\bigl(S_{u_a+v_b+\\varepsilon}S_{v_b-u_a}\\bigr)_{0\\le a,b<k}\\ne 0.\n$$",
+          "title": "Beluhov 关于八阶 Somos 主序列菱形秩的问题",
+          "value": "八阶是六阶之后的下一个偶阶。本题检验四个递推系数彼此独立时，六阶已证明的有限菱形秩性质在八阶主序列上是否仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "§10, printed and PDF p. 23, second paragraph, first question, master-sequence clause.",
+        "path": "README.md",
+        "prior_credit": "Beluhov poses the master-sequence question in §10 on p. 23. In the preceding paragraph he reports a finite-field computation giving diamond rank greater than $2500$ for the order-eight unit Somos sequence.",
+        "revision": "77e1017a694eade469ff23e70ad0f82c9ef6c518",
+        "sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34"
+      },
+      "state": "preparing",
+      "target_digest": "779d94e3a19257340d0b1b5a0202d4a10b633bc6a71e130e6f8992df80e0d13d"
+    }
+  }
 }
