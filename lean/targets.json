@@ -24,6 +24,30 @@
           "value": "八阶是六阶之后的下一个偶阶。本题检验四个递推系数彼此独立时，六阶已证明的有限菱形秩性质在八阶主序列上是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed occupies exactly the integers zero through seven. The recurrence applies at negative indices, and natural r=0 includes the size-one minor. Both common parities are allowed at each size.",
+        "correspondence": {
+          "conclusion": "For every positive size there are two lists of distinct offsets of a shared parity yielding a nonzero determinant of the corresponding diamond submatrix of the self-product.",
+          "correspondence": "Clearing rational coefficient denominators identifies the fields. The diagonal and anti-diagonal offsets are parametrized by twice an integer plus the common parity. Size r+1 covers every positive size.",
+          "definitions": "Sections 1 and 2 define the rank via vanishing of all minors of a fixed size, the diamond minor by a determinant of intersections, and the master sequence by formal coefficients and seed variables.",
+          "hypotheses": "Use four independent coefficient variables and eight independent seed variables over the rationals. The master recurrence runs on the integers, with its nonzero terms and its prescribed eight seeds.",
+          "reviewer": "site-review-vxy90xN7VpYlP3ordr_AAvcDOS6MR-7X45whlOS8ocM",
+          "scope": "The registered proposition states the affirmative direction of Beluhov’s order-eight master question. The order-eight unit question, order-nine half-diamond questions, and Gale–Robinson conjectures are separate statements.",
+          "source_statement": "Section 10 on page 23 asks whether the order-eight master Somos sequence has infinite diamond rank, as one part of the first question in the second paragraph."
+        },
+        "dependencies": "The correspondence uses the original recurrence, the master sequence construction, the parity condition for integer intersections and the definition of diamond rank. The Lean target imports Mathlib for the algebraic types and determinant.",
+        "domains": "The index set for the sequence is the integers. The diagonal and anti-diagonal lists have finite indices and integer entries. Their parity parameter has two choices and their determinants lie in the fixed fraction field.",
+        "evidence": {
+          "audit_sha256": "9a6506542d87ff5dd15de26e93d3f1de9cbdb149b20b4a37cb77cd63c26fb791",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ca533b02c901ba5e1a07801d310e5989392f91f7124a029f95fdf2a56460ef5"
+        },
+        "nonvacuity": "At the all-ones specialization the recurrence extends in both directions with positive terms, making each master term nonzero in the rational function field. This provides an existing uniquely determined master sequence.",
+        "preparer": "site-publication-77e1017a694eade469ff23e70ad0f82c9ef6c518",
+        "reviewer": "site-review-vxy90xN7VpYlP3ordr_AAvcDOS6MR-7X45whlOS8ocM",
+        "source_sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34",
+        "target_digest": "779d94e3a19257340d0b1b5a0202d4a10b633bc6a71e130e6f8992df80e0d13d"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "77e1017a694eade469ff23e70ad0f82c9ef6c518",
         "sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "779d94e3a19257340d0b1b5a0202d4a10b633bc6a71e130e6f8992df80e0d13d"
     }
   }

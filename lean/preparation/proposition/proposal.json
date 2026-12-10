@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The four coefficients and eight seed entries are algebraically independent indeterminates over $\\mathbb{Q}$.",
+      "id": "master-field",
+      "lean_fragment": "abbrev BeluhovOrderEightRing := MvPolynomial (Fin 4 ⊕ Fin 8) ℤ\n\nabbrev BeluhovOrderEightField := FractionRing BeluhovOrderEightRing\n\nnoncomputable def beluhovOrderEightAlpha (j : Fin 4) : BeluhovOrderEightField :=\n  algebraMap BeluhovOrderEightRing BeluhovOrderEightField (MvPolynomial.X (Sum.inl j))\n\nnoncomputable def beluhovOrderEightSeed (j : Fin 8) : BeluhovOrderEightField :=\n  algebraMap BeluhovOrderEightRing BeluhovOrderEightField (MvPolynomial.X (Sum.inr j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its seed is $S_i=x_i$ for $0\\le i<8$, and for every $i\\in\\mathbb{Z}$ it satisfies\n$$\nS_i S_{i+8}=\\alpha_1 S_{i+1}S_{i+7}+\\alpha_2 S_{i+2}S_{i+6}\n+\\alpha_3 S_{i+3}S_{i+5}+\\alpha_4 S_{i+4}^2.\n$$",
+      "id": "seed-and-recurrence",
+      "lean_fragment": "def beluhovOrderEightIsMaster (s : ℤ → BeluhovOrderEightField) : Prop :=\n  (∀ j : Fin 8, s (Int.ofNat j.val) = beluhovOrderEightSeed j) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  (∀ i : ℤ, s i * s (i + 8) =\n    beluhovOrderEightAlpha 0 * s (i + 1) * s (i + 7) +\n    beluhovOrderEightAlpha 1 * s (i + 2) * s (i + 6) +\n    beluhovOrderEightAlpha 2 * s (i + 3) * s (i + 5) +\n    beluhovOrderEightAlpha 3 * s (i + 4) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specializing them all to $1$ yields strictly positive terms in both directions, so the rational-function recurrence never divides by zero and determines $S$ uniquely on $\\mathbb{Z}$.",
+      "id": "nonvanishing-master",
+      "lean_fragment": "def beluhovOrderEightIsMaster (s : ℤ → BeluhovOrderEightField) : Prop :=\n  (∀ j : Fin 8, s (Int.ofNat j.val) = beluhovOrderEightSeed j) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  (∀ i : ℤ, s i * s (i + 8) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The offsets of the diagonals are $2u_a+\\varepsilon$, and those of the anti-diagonals are $2v_b+\\varepsilon$. A diagonal and an anti-diagonal meet at an integral position exactly when their offsets have the same parity.",
+      "id": "diamond-offsets",
+      "lean_fragment": "    ∃ (parity : Fin 2) (u v : Fin (r + 1) → ℤ),\n      Function.Injective u ∧ Function.Injective v ∧\n        Matrix.det (show Matrix (Fin (r + 1)) (Fin (r + 1)) BeluhovOrderEightField from\n          fun a b => s (u a + v b + Int.ofNat parity.val) * s (v b - u a)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the matrix $(S_iS_j)_{i,j\\in\\mathbb{Z}}$ have infinite diamond rank? Equivalently, for every positive integer $k$, do there exist a parity $\\varepsilon\\in\\{0,1\\}$ and two lists $u_0,\\ldots,u_{k-1}$ and $v_0,\\ldots,v_{k-1}$ of integers, each with pairwise distinct terms, such that\n$$\n\\det\\bigl(S_{u_a+v_b+\\varepsilon}S_{v_b-u_a}\\bigr)_{0\\le a,b<k}\\ne 0.\n$$",
+      "id": "infinite-diamond-rank",
+      "lean_fragment": "def beluhovOrderEightInfiniteDiamondRank (s : ℤ → BeluhovOrderEightField) : Prop :=\n  ∀ r : ℕ,\n    ∃ (parity : Fin 2) (u v : Fin (r + 1) → ℤ),\n      Function.Injective u ∧ Function.Injective v ∧\n        Matrix.det (show Matrix (Fin (r + 1)) (Fin (r + 1)) BeluhovOrderEightField from\n          fun a b => s (u a + v b + Int.ofNat parity.val) * s (v b - u a)) ≠ 0\n\ndef wishpool_target_prop : Prop :=\n  ∃ s : ℤ → BeluhovOrderEightField,\n    beluhovOrderEightIsMaster s ∧ beluhovOrderEightInfiniteDiamondRank s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77e1017a694eade469ff23e70ad0f82c9ef6c518",
+  "reading": {
+    "en": {
+      "contribution": "This formulation uses the single bi-infinite master sequence in the rational function field and expresses its diamond rank question as the existence of a nonzero diamond minor at every positive size.",
+      "credit": "Nikolai Beluhov posed the master-sequence question in Section 10 of Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, page 23. The preceding paragraph reports a finite-field computation giving diamond rank above 2500 for the order-eight unit sequence.",
+      "motivation": "Beluhov’s order-six theorem bounds the diamond rank by four. The order-eight master sequence tests whether there is any finite bound at the next even order, where the recurrence has four independent coefficients.",
+      "statement": "Let $S=(S_i)_{i\\in\\mathbb{Z}}$ be the order-eight master Somos sequence over $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_7)$. Its seed is $S_i=x_i$ for $0\\le i<8$, and for every $i\\in\\mathbb{Z}$ it satisfies\n$$\nS_i S_{i+8}=\\alpha_1 S_{i+1}S_{i+7}+\\alpha_2 S_{i+2}S_{i+6}\n+\\alpha_3 S_{i+3}S_{i+5}+\\alpha_4 S_{i+4}^2.\n$$\n\nDoes the matrix $(S_iS_j)_{i,j\\in\\mathbb{Z}}$ have infinite diamond rank? Equivalently, for every positive integer $k$, do there exist a parity $\\varepsilon\\in\\{0,1\\}$ and two lists $u_0,\\ldots,u_{k-1}$ and $v_0,\\ldots,v_{k-1}$ of integers, each with pairwise distinct terms, such that\n$$\n\\det\\bigl(S_{u_a+v_b+\\varepsilon}S_{v_b-u_a}\\bigr)_{0\\le a,b<k}\\ne 0.\n$$",
+      "title": "Beluhov’s question on the diamond rank of the order-eight master Somos sequence"
+    },
+    "zh": {
+      "contribution": "题面固定有理函数域上的双向主序列，把无穷菱形秩写成每个正整数阶数各有一个行列式非零的合法菱形子式。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 23 页第 10 节提出主序列子问。上一段报告对八阶单位序列的有限域计算，得到其菱形秩超过 2500。",
+      "motivation": "Beluhov 证明六阶非零项 Somos 序列与自身构成的矩阵菱形秩至多为 4。本题考察下一个偶阶在四个系数独立时，主序列是否仍有任何有限的菱形秩上界。",
+      "statement": "设 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_7)$，令 $S=(S_i)_{i\\in\\mathbb{Z}}$ 为 $K$ 上的八阶 Somos 主序列。初始值满足 $S_i=x_i$（$0\\le i<8$），且对每个 $i\\in\\mathbb{Z}$ 有\n$$\nS_i S_{i+8}=\\alpha_1 S_{i+1}S_{i+7}+\\alpha_2 S_{i+2}S_{i+6}\n+\\alpha_3 S_{i+3}S_{i+5}+\\alpha_4 S_{i+4}^2.\n$$\n\n矩阵 $(S_iS_j)_{i,j\\in\\mathbb{Z}}$ 的菱形秩是否无穷？等价地，对每个正整数 $k$，能否选取一个奇偶参数 $\\varepsilon\\in\\{0,1\\}$ 和两组整数 $u_0,\\ldots,u_{k-1}$ 与 $v_0,\\ldots,v_{k-1}$，使得每组内的整数两两不同，并且\n$$\n\\det\\bigl(S_{u_a+v_b+\\varepsilon}S_{v_b-u_a}\\bigr)_{0\\le a,b<k}\\ne 0.\n$$",
+      "title": "Beluhov 关于八阶 Somos 主序列菱形秩的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061648-F5E3-beluhov-2026-order-eight-master-rank-infinite",
+  "review_scope": {
+    "boundary_cases": "The seed occupies exactly the integers zero through seven. The recurrence applies at negative indices, and natural r=0 includes the size-one minor. Both common parities are allowed at each size.",
+    "correspondence": {
+      "conclusion": "For every positive size there are two lists of distinct offsets of a shared parity yielding a nonzero determinant of the corresponding diamond submatrix of the self-product.",
+      "correspondence": "Clearing rational coefficient denominators identifies the fields. The diagonal and anti-diagonal offsets are parametrized by twice an integer plus the common parity. Size r+1 covers every positive size.",
+      "definitions": "Sections 1 and 2 define the rank via vanishing of all minors of a fixed size, the diamond minor by a determinant of intersections, and the master sequence by formal coefficients and seed variables.",
+      "hypotheses": "Use four independent coefficient variables and eight independent seed variables over the rationals. The master recurrence runs on the integers, with its nonzero terms and its prescribed eight seeds.",
+      "reviewer": "site-review-vxy90xN7VpYlP3ordr_AAvcDOS6MR-7X45whlOS8ocM",
+      "scope": "The registered proposition states the affirmative direction of Beluhov’s order-eight master question. The order-eight unit question, order-nine half-diamond questions, and Gale–Robinson conjectures are separate statements.",
+      "source_statement": "Section 10 on page 23 asks whether the order-eight master Somos sequence has infinite diamond rank, as one part of the first question in the second paragraph."
+    },
+    "dependencies": "The correspondence uses the original recurrence, the master sequence construction, the parity condition for integer intersections and the definition of diamond rank. The Lean target imports Mathlib for the algebraic types and determinant.",
+    "domains": "The index set for the sequence is the integers. The diagonal and anti-diagonal lists have finite indices and integer entries. Their parity parameter has two choices and their determinants lie in the fixed fraction field.",
+    "nonvacuity": "At the all-ones specialization the recurrence extends in both directions with positive terms, making each master term nonzero in the rational function field. This provides an existing uniquely determined master sequence.",
+    "preparer": "site-publication-77e1017a694eade469ff23e70ad0f82c9ef6c518",
+    "reviewer": "site-review-vxy90xN7VpYlP3ordr_AAvcDOS6MR-7X45whlOS8ocM",
+    "source_sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34",
+    "target_digest": "779d94e3a19257340d0b1b5a0202d4a10b633bc6a71e130e6f8992df80e0d13d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "§10, printed and PDF p. 23, second paragraph, first question, master-sequence clause.",
+    "path": "README.md",
+    "prior_credit": "Beluhov poses the master-sequence question in §10 on p. 23. In the preceding paragraph he reports a finite-field computation giving diamond rank greater than $2500$ for the order-eight unit Somos sequence.",
+    "revision": "77e1017a694eade469ff23e70ad0f82c9ef6c518",
+    "sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34"
+  },
+  "source_digest": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34",
+  "sources": {
+    "README.md": {
+      "sha256": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev BeluhovOrderEightRing := MvPolynomial (Fin 4 ⊕ Fin 8) ℤ\n\nabbrev BeluhovOrderEightField := FractionRing BeluhovOrderEightRing\n\nnoncomputable def beluhovOrderEightAlpha (j : Fin 4) : BeluhovOrderEightField :=\n  algebraMap BeluhovOrderEightRing BeluhovOrderEightField (MvPolynomial.X (Sum.inl j))\n\nnoncomputable def beluhovOrderEightSeed (j : Fin 8) : BeluhovOrderEightField :=\n  algebraMap BeluhovOrderEightRing BeluhovOrderEightField (MvPolynomial.X (Sum.inr j))\n\ndef beluhovOrderEightIsMaster (s : ℤ → BeluhovOrderEightField) : Prop :=\n  (∀ j : Fin 8, s (Int.ofNat j.val) = beluhovOrderEightSeed j) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  (∀ i : ℤ, s i * s (i + 8) =\n    beluhovOrderEightAlpha 0 * s (i + 1) * s (i + 7) +\n    beluhovOrderEightAlpha 1 * s (i + 2) * s (i + 6) +\n    beluhovOrderEightAlpha 2 * s (i + 3) * s (i + 5) +\n    beluhovOrderEightAlpha 3 * s (i + 4) ^ 2)\n\ndef beluhovOrderEightInfiniteDiamondRank (s : ℤ → BeluhovOrderEightField) : Prop :=\n  ∀ r : ℕ,\n    ∃ (parity : Fin 2) (u v : Fin (r + 1) → ℤ),\n      Function.Injective u ∧ Function.Injective v ∧\n        Matrix.det (show Matrix (Fin (r + 1)) (Fin (r + 1)) BeluhovOrderEightField from\n          fun a b => s (u a + v b + Int.ofNat parity.val) * s (v b - u a)) ≠ 0\n\ndef wishpool_target_prop : Prop :=\n  ∃ s : ℤ → BeluhovOrderEightField,\n    beluhovOrderEightIsMaster s ∧ beluhovOrderEightInfiniteDiamondRank s\n",
+    "state": "preparing",
+    "target_digest": "779d94e3a19257340d0b1b5a0202d4a10b633bc6a71e130e6f8992df80e0d13d"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coefficient labels 1 through 4 correspond to Fin 4 values 0 through 3. Seed labels already start at 0 and end at 7.",
+      "clause": "master-field",
+      "conclusion": "The recurrence and every determinant are evaluated in this same field. The algebra map sends each of the twelve variables to its fraction field image.",
+      "definitions": "The fraction field of the integer polynomial ring on these variables is canonically the rational function field over the rationals, by clearing rational denominators.",
+      "dependencies": "The field encoding uses Mathlib multivariable polynomials, the fraction ring and the standard algebra map from the polynomial ring.",
+      "hypotheses": "The two disjoint summands Fin 4 and Fin 8 assign separate polynomial variables to all coefficients and seeds and encode their algebraic independence.",
+      "nonvacuity": "The integer multivariable polynomial ring is a domain and embeds into its fraction field, so these variable images exist and stay independent.",
+      "quantifiers": "The target fixes a single field in twelve formal coordinates. The coefficient family has four elements and the seed family has eight.",
+      "scope_and_credit": "Beluhov defines the master family using separate coefficient and seed indeterminates on page 5. The Lean declaration specializes that definition to order eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seed indices 0 and 7 are included. Index 8 is the first forward-generated term and index minus one is the first backward-generated term.",
+      "clause": "seed-and-recurrence",
+      "conclusion": "The equality expresses the product at offsets 0 and 8 as the sum of the four independent coefficient terms with the stated pairing.",
+      "definitions": "Equation (S) with order eight pairs the six positions at offsets 1 and 7, 2 and 6, and 3 and 5. Its midpoint term is the square at offset 4.",
+      "dependencies": "The integer shift uses the whole line. The finite seed indices enter it through the integer cast of their natural values.",
+      "hypotheses": "The entries lie in the fixed rational function field. The seed equalities and nonvanishing appear as conjuncts in the predicate that constrains the sequence.",
+      "nonvacuity": "Each positive unit specialization supplies a nonzero endpoint divisor for the next forward or backward step, so the recurrence conditions are realizable.",
+      "quantifiers": "The seed identity holds for each of the eight seed indices. The recurrence identity holds for every integer index on the entire bi-infinite sequence.",
+      "scope_and_credit": "Beluhov gives equation (S) and its seed convention on pages 4 and 5. The four-term order-eight formula expands that general recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial eight specialized terms are all one. Starting with this window, the forward step solves for the right endpoint and the backward step solves for the left endpoint.",
+      "clause": "nonvanishing-master",
+      "conclusion": "Induction in either direction gives nonzero rational functions regular at the all-ones point. Their nonzero values let the same recurrence determine the master sequence uniquely.",
+      "definitions": "An admissible master sequence is the doubly infinite recurrence sequence with the prescribed independent coefficients and initial values in the fraction field.",
+      "dependencies": "The uniqueness argument uses field division by nonzero terms. The rational functions used for specialization can be evaluated at the all-ones point by the same induction.",
+      "hypotheses": "At the all-ones specialization, every addition and multiplication in the numerator preserves positivity, and the outside term used for division is positive in each direction.",
+      "nonvacuity": "The paper constructs a genuine master sequence on all of the integers, so the outer existence claim introduces no extra mathematical obstruction to the rank question.",
+      "quantifiers": "Every integer-indexed term is required to be nonzero. The final existential binder selects a single master sequence before the quantifier over sizes.",
+      "scope_and_credit": "Section 2 on page 5 gives nonzero-seed determination and uses the positive unit sequence to justify construction of the master sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values zero and one of Fin 2 cover even and odd offsets. Negative offsets and arbitrary spacings are permitted, and within-list injectivity preserves distinct lines.",
+      "clause": "diamond-offsets",
+      "conclusion": "Substitution of c′=2u+ε and c′′=2v+ε gives entry s(u+v+ε) times s(v−u), with the difference in the same order as in the frozen target.",
+      "definitions": "With diagonal offset equal to the first coordinate minus the second and anti-diagonal offset equal to their sum, the intersection is ((c′+c′′)/2,(c′′−c′)/2).",
+      "dependencies": "Lean uses finite function types and Matrix.det. The signed integer index formula is the change of coordinates prescribed by the geometric intersection.",
+      "hypotheses": "The product matrix is indexed by the full integer grid. Thus a pair of offsets gives a valid intersection exactly when the offsets have the same parity.",
+      "nonvacuity": "Integer offsets of either parity exist in every finite size. Each resulting intersection lies in the matrix domain, so the legal index choices are available at every size.",
+      "quantifiers": "For each positive size, there is one shared parity and two integer-indexed offset lists of that size, each encoded by an injective function.",
+      "scope_and_credit": "Beluhov defines diamond submatrices on page 6 with a common parity and pairwise distinct offsets. The special spacing for contiguous or half-diamond minors carries a separate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=0 the size is one and a product of two nonzero terms gives a nonzero determinant. At every larger size its own determinant witness is required.",
+      "clause": "infinite-diamond-rank",
+      "conclusion": "Infinite diamond rank means that there is no finite r at which every size r+1 minor vanishes. The target asserts the corresponding nonzero witness for each positive size.",
+      "definitions": "The diamond rank definition on page 2 asks for the least nonnegative r for which all size r+1 diamond minors vanish. Page 6 defines those minors by determinants.",
+      "dependencies": "The equivalence uses the paper’s rank criterion and the finite determinant in the fixed field. It requires all positive sizes and imposes the geometric parity condition separately for each witness.",
+      "hypotheses": "The matrix is the product of the one master sequence with itself over the rational function field. Witness lists are injective and their offsets share a parity.",
+      "nonvacuity": "Existence and uniqueness of the master sequence identify the outer Lean witness with the named sequence in the paper. A nonzero size-one minor checks the lower end of the range.",
+      "quantifiers": "After the unique master sequence is fixed, every natural r admits a size r+1 witness. Parity and the two lists are chosen within that size quantifier.",
+      "scope_and_credit": "Beluhov poses precisely the order-eight master-sequence part of the first question on page 23. The unit-sequence clause and the later half-diamond questions have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ca533b02c901ba5e1a07801d310e5989392f91f7124a029f95fdf2a56460ef5",
+  "repository": "lean4human/L4H-20261210-061648-F5E3-beluhov-2026-order-eight-master-rank-infinite",
+  "reviewer_operation": "site-review-vxy90xN7VpYlP3ordr_AAvcDOS6MR-7X45whlOS8ocM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes all data for the order-eight master sequence and fixes its full bi-infinite recurrence, algebraically independent coefficients and seeds, and nonzero terms. The proposed clauses account for the coordinate change for every legal diamond submatrix and the existence of a nonzero minor at each positive size. Section 10 identifies the first question’s master-sequence clause as the source and the adjacent finite-field experiment as a result about the unit sequence.",
+  "source_digest": "08bfc1c1e78080c714c94804422c87a212c940e57be35a9562a0b0331855ae34",
+  "target_id": "proposition"
+}
